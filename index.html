@@ -50,10 +50,17 @@
   <div class="card">
     <h1>Будешь ли ты со мной на День Валентина? 💘</h1>
     <button class="yes" onclick="yes()">Да 💖</button>
-    <button class="no" onclick="no()">Нет 🙈</button>
+    <button class="no" onmouseover="moveNo()">Нет 🙈</button>
   </div>
 
   <script>
+    function moveNo() {
+      const btn = document.querySelector('.no');
+      btn.style.position = 'absolute';
+      btn.style.left = Math.random() * 80 + '%';
+      btn.style.top = Math.random() * 80 + '%';
+    }
+
     function yes() {
       document.body.innerHTML = `
         <div style="text-align:center;">
@@ -61,10 +68,6 @@
           <p style="font-size:22px;">Это лучший подарок 😍</p>
         </div>
       `;
-    }
-
-    function no() {
-      alert("Такого варианта не существует 😌💘");
     }
   </script>
 </body>
